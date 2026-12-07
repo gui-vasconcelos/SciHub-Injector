@@ -4,12 +4,10 @@ import {PageAnalyzerNature} from './util/nature/page-analyzer-nature';
 import {PageInjectorNature} from './util/nature/page-injector-nature';
 import {PageInjectorPubmed} from './util/pubmed/page-injector-pubmed';
 import {PageAnalyzerPubmed} from './util/pubmed/page-analyzer-pubmed';
-import {PageAnalyzerScienceDirect} from './util/science-direct/page-analyzer-science-direct';
-import {PageInjectorScienceDirect} from './util/science-direct/page-injector-science-direct';
+import {PdfPageAnalyzer} from './core/pdf-page-analyzer';
+import {PdfPageInjector} from './core/pdf-page-injector';
 import {PageInjectorTandfonline} from './util/tandfonline/page-injector-tandfonline';
 import {PageAnalyzerTandfonline} from './util/tandfonline/page-analyzer-tandfonline';
-import {PageInjectorSpringerLinkArticle} from './util/springer-link/article/page-injector-springer-link-article';
-import {PageAnalyzerSpringerLinkArticle} from './util/springer-link/article/page-analyzer-springer-link-article';
 import {PageInjectorSpringerLinkGeneral} from './util/springer-link/general/page-injector-springer-link-general';
 import {PageAnalyzerSpringerLinkGeneral} from './util/springer-link/general/page-analyzer-springer-link-general';
 import {PageInjectorCochraneLibrary} from './util/cochrane-library/page-injector-cochrane-library';
@@ -24,20 +22,21 @@ import {PageInjectorEureka} from './util/eureka/page-injector-eureka';
 import {PageAnalyzerEureka} from './util/eureka/page-analyzer-eureka';
 
 function addSciHubLink() {
-  const url = document.location.href;
+  const {href: url, hostname} = document.location;
+  const analyzer = new PdfPageAnalyzer();
+  if (hostname !== 'scholar.google.com' && analyzer.getDOI()) {
+    new PdfPageInjector(analyzer, config).inject();
+    return;
+  }
 
   if (url.includes('pubmed.ncbi.nlm.nih.gov')) {
     new PageInjectorPubmed(new PageAnalyzerPubmed(), config).inject();
   } else if (url.includes('nature.com')) {
     new PageInjectorNature(new PageAnalyzerNature(), config).inject();
-  } else if (url.includes('sciencedirect.com')) {
-    new PageInjectorScienceDirect(new PageAnalyzerScienceDirect(), config).inject();
   } else if (url.includes('tandfonline.com')) {
     new PageInjectorTandfonline(new PageAnalyzerTandfonline(), config).inject();
-  } else if (url.includes('link.springer.com')) {
-    if (url.includes('article')) {
-      new PageInjectorSpringerLinkArticle(new PageAnalyzerSpringerLinkArticle(), config, {url}).inject();
-    } else if (
+  } else if (location.hostname === 'link.springer.com') {
+    if (
       url.includes('book') ||
       url.includes('chapter') ||
       url.includes('protocol') ||

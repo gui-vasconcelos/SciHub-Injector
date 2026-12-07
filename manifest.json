@@ -1,32 +1,101 @@
 {
   "name": "Sci-Hub Injector",
   "description": "A webpage injector of direct access sci-hub link",
-  "version": "1.0.1",
-  "permissions": [],
-  "manifest_version": 2,
+  "version": "1.0.11",
+  "permissions": [
+    "downloads"
+  ],
+  "manifest_version": 3,
   "content_scripts": [
     {
       "matches": [
-        "https://pubmed.ncbi.nlm.nih.gov/*",
-        "https://www.nature.com/*",
-        "https://www.sciencedirect.com/*",
-        "https://www.tandfonline.com/*",
+        "https://*.sciencedirect.com/*",
+        "https://*.cell.com/*",
+        "https://*.thelancet.com/*",
+        "https://*.journals.elsevier.com/*",
+        "https://*.jacc.org/*",
         "https://link.springer.com/*",
-        "https://www.cochranelibrary.com/*",
-        "https://scholar.google.com/*",
+        "https://link.springernature.com/*",
+        "https://rd.springer.com/*",
+        "https://*.nature.com/*",
+        "https://*.biomedcentral.com/*",
+        "https://*.springeropen.com/*",
+        "https://*.onlinelibrary.wiley.com/*",
+        "https://*.cochranelibrary.com/*",
+        "https://*.agupubs.onlinelibrary.wiley.com/*",
+        "https://*.febs.onlinelibrary.wiley.com/*",
+        "https://*.mdpi.com/*",
+        "https://*.tandfonline.com/*",
+        "https://*.taylorfrancis.com/*",
+        "https://academic.oup.com/*",
+        "https://journals.lww.com/*",
+        "https://*.frontiersin.org/*",
         "https://ieeexplore.ieee.org/*",
-        "https://www.bmj.com/*",
-        "https://www.eurekaselect.com/*"
+        "https://*.computer.org/*",
+        "https://journals.sagepub.com/*",
+        "https://pubs.acs.org/*",
+        "https://*.journals.ekb.eg/*",
+        "https://pubs.rsc.org/*",
+        "https://iopscience.iop.org/*",
+        "https://*.degruyter.com/*",
+        "https://*.degruyterbrill.com/*",
+        "https://*.brill.com/*",
+        "https://*.cambridge.org/*",
+        "https://*.emerald.com/*",
+        "https://journals.aps.org/*",
+        "https://link.aps.org/*",
+        "https://*.thieme-connect.de/*",
+        "https://*.thieme-connect.com/*",
+        "https://journals.plos.org/*",
+        "https://dl.acm.org/*",
+        "https://*.bmj.com/*",
+        "https://*.edpsciences.org/*",
+        "https://*.aanda.org/*",
+        "https://*.epj-conferences.org/*",
+        "https://*.science.org/*",
+        "https://*.pnas.org/*",
+        "https://royalsocietypublishing.org/*",
+        "https://pubs.aip.org/*",
+        "https://*.worldscientific.com/*",
+        "https://*.sciendo.com/*",
+        "https://*.publish.csiro.au/*",
+        "https://*.karger.com/*",
+        "https://*.cdnsciencepub.com/*",
+        "https://*.inderscience.com/*",
+        "https://*.inderscienceonline.com/*",
+        "https://journals.biologists.com/*",
+        "https://*.bioone.org/*",
+        "https://*.eurekaselect.com/*",
+        "https://*.benthamscience.com/*",
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://scholar.google.com/*"
       ],
       "js": [
         "dist/bundle.js"
       ]
+    },
+    {
+      "matches": [
+        "https://sci-hub.ru/*"
+      ],
+      "js": [
+        "dist/scihub-search.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "icons": {
-    "128": "resources/icons/icon_128.png",
-    "48": "resources/icons/icon_48.png",
+    "16": "resources/icons/icon_16.png",
     "32": "resources/icons/icon_32.png",
-    "16": "resources/icons/icon_16.png"
+    "48": "resources/icons/icon_48.png",
+    "128": "resources/icons/icon_128.png"
+  },
+  "host_permissions": [
+    "https://sci-hub.ru/*",
+    "https://sci.bban.top/*",
+    "https://api.openalex.org/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
   }
 }

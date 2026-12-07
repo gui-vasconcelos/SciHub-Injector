@@ -1,7 +1,11 @@
 const path = require('path');
 
 module.exports = {
-  entry: './src/index.ts',
+  entry: {
+    bundle: './src/index.ts',
+    background: './src/background.ts',
+    'scihub-search': './src/scihub-search.ts',
+  },
   devtool: 'inline-source-map',
   module: {
     rules: [
@@ -16,7 +20,7 @@ module.exports = {
     extensions: ['.tsx', '.ts', '.js'],
   },
   output: {
-    filename: 'bundle.js',
+    filename: '[name].js',
     path: path.resolve(__dirname, 'dist'),
   },
 };

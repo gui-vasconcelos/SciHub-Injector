@@ -13,7 +13,7 @@
 - BMJ
 - Eureka
 
-### Journal screenshots
+### Screenshots from the original project
 
 ![Pubmed journal with added Sci-Hub button](resources/journal-screenshots/pubmed.PNG)
 ![Nature journal with added Sci-Hub button](resources/journal-screenshots/nature.PNG)
@@ -26,6 +26,49 @@
 ![IEEE](resources/journal-screenshots/ieee.PNG)
 ![BMJ](resources/journal-screenshots/bmj.PNG)
 ![Eureka](resources/journal-screenshots/eureka.PNG)
+
+On article pages with a detectable DOI, Sci-Hub Injector shows a floating control on the right side. A confirmed PDF enables the download button. A crossed-out logo marks a confirmed miss. Connection errors are reported as unknown. When no copy is found, clicking the icon opens the Sci-Hub search page and fills the search field with the publisher URL. Returning to the article triggers a new check using the Sci-Hub session. When Sci-Hub cannot be checked, the extension queries OpenAlex for an open-access copy. If found, the green diagonal arrow opens its PDF or repository page. These lookups send the article DOI to Sci-Hub and, when needed, to OpenAlex.
+
+### Publishers and platforms covered by DOI detection
+
+| Publisher or platform | Domains |
+| --- | --- |
+| Elsevier | `*.sciencedirect.com`, `*.cell.com`, `*.thelancet.com`, `*.journals.elsevier.com`, `*.jacc.org` |
+| Springer Nature | `link.springer.com`, `link.springernature.com`, `rd.springer.com`, `*.nature.com`, `*.biomedcentral.com`, `*.springeropen.com` |
+| Wiley | `*.onlinelibrary.wiley.com`, `*.cochranelibrary.com`, `*.agupubs.onlinelibrary.wiley.com`, `*.febs.onlinelibrary.wiley.com` |
+| MDPI | `*.mdpi.com` |
+| Taylor & Francis | `*.tandfonline.com`, `*.taylorfrancis.com` |
+| Oxford University Press | `academic.oup.com` |
+| Wolters Kluwer Health | `journals.lww.com` |
+| Frontiers | `*.frontiersin.org` |
+| IEEE | `ieeexplore.ieee.org`, `*.computer.org` |
+| SAGE | `journals.sagepub.com` |
+| American Chemical Society | `pubs.acs.org` |
+| Egyptian Knowledge Bank | `*.journals.ekb.eg` |
+| Royal Society of Chemistry | `pubs.rsc.org` |
+| IOP Publishing | `iopscience.iop.org` |
+| De Gruyter Brill | `*.degruyter.com`, `*.degruyterbrill.com`, `*.brill.com` |
+| Cambridge University Press | `*.cambridge.org` |
+| Emerald | `*.emerald.com` |
+| American Physical Society | `journals.aps.org`, `link.aps.org` |
+| Thieme | `*.thieme-connect.de`, `*.thieme-connect.com` |
+| PLOS | `journals.plos.org` |
+| ACM | `dl.acm.org` |
+| BMJ | `*.bmj.com` |
+| EDP Sciences | `*.edpsciences.org`, `*.aanda.org`, `*.epj-conferences.org` |
+| American Association for the Advancement of Science | `*.science.org` |
+| PNAS / National Academy of Sciences | `*.pnas.org` |
+| Royal Society | `royalsocietypublishing.org` |
+| American Institute of Physics | `pubs.aip.org` |
+| World Scientific | `*.worldscientific.com` |
+| Sciendo | `*.sciendo.com` |
+| CSIRO Publishing | `*.publish.csiro.au` |
+| Karger | `*.karger.com` |
+| Canadian Science Publishing | `*.cdnsciencepub.com` |
+| Inderscience | `*.inderscience.com`, `*.inderscienceonline.com` |
+| Company of Biologists | `journals.biologists.com` |
+| BioOne | `*.bioone.org` |
+| Bentham Science | `*.eurekaselect.com`, `*.benthamscience.com` |
 
 ## Development
 
